@@ -1,36 +1,38 @@
 import {useState} from 'react'
-import Dashboard from './components/dashboard'
+import { useNavigate } from 'react-router-dom';
 
 function Login() {
-  const [name, setName] = useState("");
-  const [branch, setBranch] = useState("");
-  const [error, setError] = useState("");
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const navigate = useNavigate();
+    const [name, setName] = useState("");
+    const [branch, setBranch] = useState("");
+    const [error, setError] = useState("");
 
-  function handleName(event) {
-    setName(event.target.value);
-  }
-
-  function handleBranch(event) {
-    setBranch(event.target.value);
-  }
-
-  function handleSubmit(event) {
-    event.preventDefault();
-    const validName = name.trim();
-    const validBranch = branch.trim();
-    if (!validName || !validBranch) {
-        setError("Please Enter valid Name and Branch!")
-        return
+    function handleName(event) {
+        setName(event.target.value);
     }
 
-    setError("");
-    console.log("Name : ", name);
-    console.log("Branch : ", branch);
-    setIsLoggedIn(true)
-  }
+    function handleBranch(event) {
+        setBranch(event.target.value);
+    }
 
-  if (!isLoggedIn) {
+    function handleSubmit(event) {
+        event.preventDefault();
+        const validName = name.trim();
+        const validBranch = branch.trim();
+        if (!validName || !validBranch) {
+            setError("Please Enter valid Name and Branch!")
+            return
+        }
+
+        setError("");
+        console.log("Name : ", name);
+        console.log("Branch : ", branch);
+        navigate("/home", {
+            state: {
+                name: validName
+            }
+        });
+    }
 
     return(
 
@@ -59,15 +61,5 @@ function Login() {
 
     );
   }
-
-  else {
-    return (
-        <>
-            <Dashboard name={name} />
-        </>
-    );
-  }
-
-}
 
 export default Login;
