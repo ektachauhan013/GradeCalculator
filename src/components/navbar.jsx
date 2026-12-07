@@ -1,15 +1,30 @@
 import { FaUserCircle } from 'react-icons/fa';
+import { useNavigate } from 'react-router-dom';
 
 function Navbar({name}) {
+    const navigate = useNavigate()
+
+    function handleSgpaClick () {
+        navigate("/sgpa-calculator");
+    }
+
+    function handleCgpaClick () {
+        navigate("/cgpa-calculator");
+    }
+
+    function handleHome () {
+        navigate("/home");
+    }
+
     return (
         <>
             <div>
-                <img src="/favicon" alt="Logo" />
-                <div>GRADEMATE</div>
+                <img src="/favicon.png" alt="Logo" />
+                <div onClick = {handleHome}>GRADEMATE</div>
             </div>
             <div>
-                <div>SGPA Calculator</div>
-                <div>CGPA Calculator</div>
+                <div onClick={handleSgpaClick}>SGPA Calculator</div>
+                <div onClick={handleCgpaClick}>CGPA Calculator</div>
             </div>
             <div>
                 <FaUserCircle size={22} />

@@ -1,7 +1,7 @@
 import Navbar from './navbar'
 import { useLocation, useNavigate } from 'react-router-dom';
 
-function Dashboard() {
+function Home() {
     const navigate = useNavigate();
     const location = useLocation();
 
@@ -21,8 +21,8 @@ function Dashboard() {
                 <h1>GradeMate</h1>
                 <p>Your One-Stop Destination to Calculate Grades, SGPA & CGPA with Ease</p>
                 <div>
-                    <button onClick={handleSGPA}>Calculate SGPA</button>
-                    <button onClick={handleCGPA}>Calculate CGPA</button>
+                    <button onClick={handleSGPA}>SGPA Calculator</button>
+                    <button onClick={handleCGPA}>CGPA Calculator</button>
                 </div>
             </div>
 
@@ -30,4 +30,4 @@ function Dashboard() {
     );
 }
 
-export default Dashboard;
+export default Home;

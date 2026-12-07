@@ -40,7 +40,7 @@ function Login() {
             <div>
                 <h1>GradeMate</h1>
                 <p>Know Your Grades. Calculate Your CGPA</p>
-                <img src="./favicon.png" alt="GradeMate Logo" />
+                <img src="/favicon.png" alt="GradeMate Logo" />
             </div>
 
             <div>
