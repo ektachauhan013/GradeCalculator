@@ -1,8 +1,10 @@
 import { FaUserCircle } from 'react-icons/fa';
-import { useNavigate} from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
+import '../componentsCSS/navbar.css';
 
 function Navbar({name}) {
-    const navigate = useNavigate()
+    const navigate = useNavigate();
+    const location = useLocation();
 
     function handleSgpaClick () {
         navigate("/sgpa-calculator", { state: { name } });
@@ -17,20 +19,34 @@ function Navbar({name}) {
     }
 
     return (
-        <>
-            <div>
-                <img src="/favicon.png" alt="Logo" />
-                <div onClick = {handleHome}>GRADEMATE</div>
+        <nav className="navbar" aria-label="Primary">
+            <div className="navbar-brand">
+                <img className="navbar-logo" src="/favicon.png" alt="GradeMate Logo" />
+                <button type="button" className="navbar-brand-btn" onClick={handleHome}>
+                    GRADEMATE
+                </button>
             </div>
-            <div>
-                <div onClick={handleSgpaClick}>SGPA Calculator</div>
-                <div onClick={handleCgpaClick}>CGPA Calculator</div>
+            <div className="navbar-links">
+                <button
+                    type="button"
+                    className={`navbar-link ${location.pathname === "/sgpa-calculator" ? "active" : ""}`}
+                    onClick={handleSgpaClick}
+                >
+                    SGPA Calculator
+                </button>
+                <button
+                    type="button"
+                    className={`navbar-link ${location.pathname === "/cgpa-calculator" ? "active" : ""}`}
+                    onClick={handleCgpaClick}
+                >
+                    CGPA Calculator
+                </button>
             </div>
-            <div>
-                <FaUserCircle size={22} />
-                <div>{name}</div>
+            <div className="navbar-user">
+                <FaUserCircle className="navbar-user-icon" size={22} aria-hidden="true" />
+                <span className="navbar-username">{name}</span>
             </div>
-        </>
+        </nav>
     );
 }
 

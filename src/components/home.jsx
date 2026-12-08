@@ -1,5 +1,6 @@
 import Navbar from './navbar'
 import { useLocation, useNavigate } from 'react-router-dom';
+import '../componentsCSS/home.css';
 
 function Home() {
     const navigate = useNavigate();
@@ -17,14 +18,16 @@ function Home() {
     return (
         <>
             <Navbar name={name} />
-            <div>
-                <h1>GradeMate</h1>
-                <p>Your One-Stop Destination to Calculate Grades, SGPA & CGPA with Ease</p>
-                <div>
-                    <button onClick={handleSGPA}>SGPA Calculator</button>
-                    <button onClick={handleCGPA}>CGPA Calculator</button>
+            <main className="home-page">
+                <div className="home-hero">
+                    <h1 className="home-title">GradeMate</h1>
+                    <p className="home-subtitle">Your One-Stop Destination to Calculate Grades, SGPA & CGPA with Ease</p>
+                    <div className="home-actions">
+                        <button type="button" className="home-btn home-btn-primary" onClick={handleSGPA}>SGPA Calculator</button>
+                        <button type="button" className="home-btn home-btn-secondary" onClick={handleCGPA}>CGPA Calculator</button>
+                    </div>
                 </div>
-            </div>
+            </main>
 
         </>
     );

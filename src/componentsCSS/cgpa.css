@@ -1,0 +1,141 @@
+.cgpa-page {
+  flex: 1;
+  width: 100%;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.cgpa-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.cgpa-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cgpa-title {
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.cgpa-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.cgpa-add-btn:hover {
+  background-color: #e0e7ff;
+}
+
+.cgpa-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 42px;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.cgpa-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cgpa-error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.cgpa-error:empty {
+  display: none;
+}
+
+.cgpa-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+.cgpa-submit-btn {
+  min-height: 46px;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.cgpa-submit-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.cgpa-submit-btn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+  .cgpa-page {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .cgpa-container {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .cgpa-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .cgpa-columns {
+    display: none;
+  }
+
+  .cgpa-actions {
+    justify-content: stretch;
+  }
+
+  .cgpa-submit-btn {
+    width: 100%;
+  }
+}

@@ -1,5 +1,6 @@
 import {useState} from 'react'
 import { useNavigate } from 'react-router-dom';
+import '../componentsCSS/login.css';
 
 function Login() {
     const navigate = useNavigate();
@@ -36,28 +37,33 @@ function Login() {
 
     return(
 
-        <>
-            <div>
-                <h1>GradeMate</h1>
-                <p>Know Your Grades. Calculate Your CGPA</p>
-                <img src="/favicon.png" alt="GradeMate Logo" />
-            </div>
+        <main className="login-page">
+            <div className="login-card">
+                <div className="login-hero">
+                    <h1 className="login-brand">GradeMate</h1>
+                    <p className="login-tagline">Know Your Grades. Calculate Your CGPA</p>
+                    <img className="login-logo" src="/favicon.png" alt="GradeMate Logo" />
+                </div>
 
-            <div>
-                <h1>Welcome Back!</h1>
-                <h3>Login to access your Grade Calculator</h3>
-                <form onSubmit={handleSubmit}>
-                    <label htmlFor = "name">Name</label>
-                    <input id="name" type = "text" value = {name} onChange= {handleName} placeholder = "Enter Your Name" required/>
-                    <label htmlFor = "branch">Branch</label>
-                    <input id="branch" type = "text" value = {branch} onChange = {handleBranch} placeholder = "Enter Your Branch" required/>
-                    <p className='error'>{error}</p>
-                    <button type="submit">Login</button>
-                </form>
-                <p>Made exclusively for IGDTUW students · Following IGDTUW's grading system</p>
+                <div className="login-form-panel">
+                    <h2 className="login-heading">Welcome Back!</h2>
+                    <h3 className="login-subheading">Login to access your Grade Calculator</h3>
+                    <form className="login-form" onSubmit={handleSubmit}>
+                        <div className="login-field">
+                            <label className="login-label" htmlFor = "name">Name</label>
+                            <input className="login-input" id="name" type = "text" value = {name} onChange= {handleName} placeholder = "Enter Your Name" required/>
+                        </div>
+                        <div className="login-field">
+                            <label className="login-label" htmlFor = "branch">Branch</label>
+                            <input className="login-input" id="branch" type = "text" value = {branch} onChange = {handleBranch} placeholder = "Enter Your Branch" required/>
+                        </div>
+                        <p className='error'>{error}</p>
+                        <button className="login-btn" type="submit">Login</button>
+                    </form>
+                    <p className="login-note">Made exclusively for IGDTUW students · Following IGDTUW's grading system</p>
+                </div>
             </div>
-        
-        </>
+        </main>
 
     );
   }

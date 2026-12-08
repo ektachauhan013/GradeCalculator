@@ -4,6 +4,7 @@ import Result from './result';
 import Navbar from './navbar'
 import { IoMdAdd } from "react-icons/io";
 import { useLocation} from 'react-router-dom';
+import '../componentsCSS/sgpa.css';
 
 function SGPA() {
     const [subjects, setSubjects] = useState([{id : "1", subject : "", marks : "", credits : ""}]);
@@ -51,10 +52,12 @@ function SGPA() {
             subjects.map((subject) => subject.id === id ?
             {...subject , [field] : value} : subject
         ));
+        setError("");
     }
 
     function onDelete(id) {
         setSubjects(subjects.filter((subject) => subject.id !== id));
+        setError("");
     }
 
     function addSubject() {
@@ -67,11 +70,12 @@ function SGPA() {
                 credits : ""
             }
         ]);
+        setError("");
     }
 
     function handleSubmit() {
         if (subjects.length === 0) {
-            alert("Please add at least one subject!");
+            setError("Please add at least one subject!");
             return;
         }
 
@@ -105,24 +109,33 @@ function SGPA() {
     return (
         <>
             <Navbar name={name} />
-            <div>
-                <div>Your SGPA</div>
-                <button onClick={addSubject}><IoMdAdd size={22} /> Add Subject</button>
-            </div>
-            <div>
-                <div>Subject</div>
-                <div>Marks</div>
-                <div>Credits</div>
-                <div>Grade Point</div>
-            </div>
+            <main className="sgpa-page">
+                <div className="sgpa-container">
+                    <div className="sgpa-header">
+                        <h1 className="sgpa-title">Your SGPA</h1>
+                        <button type="button" className="sgpa-add-btn" onClick={addSubject}><IoMdAdd size={20} aria-hidden="true" /> Add Subject</button>
+                    </div>
+                    <div className="sgpa-columns">
+                        <div>Subject</div>
+                        <div>Marks</div>
+                        <div>Credits</div>
+                        <div className="sgpa-col-center">Grade Point</div>
+                        <div aria-hidden="true"></div>
+                    </div>
 
-            {subjects.map ((subject) => (
-                <SGPAinput key={subject.id} row={subject} onChange={onChange} onDelete={() => onDelete(subject.id)} grade={gradeCalc(subject.marks)}/>
-            ))}
+                    <div className="sgpa-rows">
+                        {subjects.map ((subject) => (
+                            <SGPAinput key={subject.id} row={subject} onChange={onChange} onDelete={() => onDelete(subject.id)} grade={gradeCalc(subject.marks)}/>
+                        ))}
+                    </div>
 
-            <div>{error}</div>
-            <button onClick={handleSubmit}>Calculate SGPA</button>
-            {sgpa !== null && <Result display = "SGPA" result = {sgpa} />}
+                    <div className="sgpa-error" role="alert">{error}</div>
+                    <div className="sgpa-actions">
+                        <button type="button" className="sgpa-submit-btn" onClick={handleSubmit}>Calculate SGPA</button>
+                    </div>
+                    {sgpa !== null && <Result display = "SGPA" result = {sgpa} />}
+                </div>
+            </main>
         </>
     );
 }

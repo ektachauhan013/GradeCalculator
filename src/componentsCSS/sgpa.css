@@ -1,0 +1,145 @@
+.sgpa-page {
+  flex: 1;
+  width: 100%;
+  padding: 2rem 1.25rem 3rem;
+}
+
+.sgpa-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sgpa-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sgpa-title {
+  font-size: clamp(1.4rem, 1.2rem + 0.7vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.sgpa-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.925rem;
+  font-weight: 600;
+}
+
+.sgpa-add-btn:hover {
+  background-color: #e0e7ff;
+}
+
+.sgpa-columns {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.8fr 100px 42px;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.sgpa-col-center {
+  text-align: center;
+}
+
+.sgpa-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sgpa-error {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--error-bg);
+  border: 1px solid var(--error-border);
+  color: var(--error);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.sgpa-error:empty {
+  display: none;
+}
+
+.sgpa-actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.5rem;
+}
+
+.sgpa-submit-btn {
+  min-height: 46px;
+  padding: 0.75rem 1.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+.sgpa-submit-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.sgpa-submit-btn:active {
+  transform: translateY(1px);
+}
+
+@media (max-width: 768px) {
+  .sgpa-page {
+    padding: 1.5rem 1rem 2.5rem;
+  }
+
+  .sgpa-container {
+    padding: 1.5rem 1.25rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sgpa-container {
+    padding: 1.25rem 1rem;
+  }
+
+  .sgpa-columns {
+    display: none;
+  }
+
+  .sgpa-actions {
+    justify-content: stretch;
+  }
+
+  .sgpa-submit-btn {
+    width: 100%;
+  }
+}

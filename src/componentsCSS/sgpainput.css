@@ -1,0 +1,110 @@
+.sgpa-row {
+  display: grid;
+  grid-template-columns: 2fr 1fr 0.8fr 100px 42px;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.sgpa-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sgpa-mobile-label {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sgpa-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+}
+
+.sgpa-grade-field {
+  align-items: center;
+}
+
+.gradePoint {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.gradePoint:empty {
+  background-color: var(--bg-subtle);
+  border-color: var(--border);
+  color: var(--text-muted);
+}
+
+.gradePoint:empty::before {
+  content: '–';
+}
+
+.gradePoint.invalid {
+  background-color: var(--error-bg);
+  border-color: var(--error-border);
+  color: var(--error);
+  font-size: 0.82rem;
+}
+
+.sgpa-delete-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  color: var(--text-muted);
+}
+
+.sgpa-delete-btn:hover {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+
+@media (max-width: 640px) {
+  .sgpa-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+    background-color: var(--bg-page);
+    border: 1px solid var(--border);
+  }
+
+  .sgpa-mobile-label {
+    display: block;
+  }
+
+  .sgpa-field-subject {
+    grid-column: 1 / -1;
+  }
+
+  .sgpa-grade-field {
+    align-items: stretch;
+  }
+
+  .sgpa-delete-btn {
+    justify-self: end;
+    align-self: end;
+    border: 1px solid var(--border);
+    background-color: var(--bg-card);
+  }
+}

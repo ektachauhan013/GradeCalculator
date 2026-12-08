@@ -15,6 +15,7 @@ function App() {
                 <Route path="/home" element={<Home />} />
                 <Route path="/sgpa-calculator" element={<SGPA />} />
                 <Route path="/cgpa-calculator" element={<CGPA />} />
+                <Route path="*" element={<h1>Page Not Found</h1>} />
             </Routes>
         </BrowserRouter>
     );

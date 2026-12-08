@@ -4,6 +4,7 @@ import Result from './result';
 import Navbar from './navbar'
 import { IoMdAdd } from "react-icons/io";
 import { useLocation} from 'react-router-dom';
+import '../componentsCSS/cgpa.css';
 
 function CGPA () {
     const [semesters, setSemesters] = useState([{id : "1" , semester : "", sgpa : "", credits : ""}]);
@@ -15,6 +16,7 @@ function CGPA () {
 
     function onDelete(id) {
         setSemesters(semesters.filter((semester) => semester.id !== id));
+        setError("");
     }
 
     function onChange(id, field, value) {
@@ -22,6 +24,7 @@ function CGPA () {
             semesters.map((semester) => semester.id === id ?
             {...semester, [field] : value} : semester
         ));
+        setError("");
     }
 
     function addSemester() {
@@ -34,11 +37,12 @@ function CGPA () {
                 credits : ""
             }
         ]);
+        setError("");
     }
 
     function handleSubmit() {
         if (semesters.length === 0) {
-            alert("Please add at least one semester!");
+            setError("Please add at least one semester!");
             return;
         }
 
@@ -72,23 +76,32 @@ function CGPA () {
     return (
         <>
             <Navbar name={name} />
-            <div>
-                <div>Your CGPA</div>
-                <button onClick={addSemester}><IoMdAdd size={22} /> Add Semester</button>
-            </div>
-            <div>
-                <div>Semester</div>
-                <div>SGPA</div>
-                <div>Total Credits</div>
-            </div>
+            <main className="cgpa-page">
+                <div className="cgpa-container">
+                    <div className="cgpa-header">
+                        <h1 className="cgpa-title">Your CGPA</h1>
+                        <button type="button" className="cgpa-add-btn" onClick={addSemester}><IoMdAdd size={20} aria-hidden="true" /> Add Semester</button>
+                    </div>
+                    <div className="cgpa-columns">
+                        <div>Semester</div>
+                        <div>SGPA</div>
+                        <div>Total Credits</div>
+                        <div aria-hidden="true"></div>
+                    </div>
 
-            {semesters.map((semester) => (
-                <CGPAinput key={semester.id} row={semester} onChange={onChange} onDelete = {() => onDelete(semester.id)}/>
-            ))}
+                    <div className="cgpa-rows">
+                        {semesters.map((semester) => (
+                            <CGPAinput key={semester.id} row={semester} onChange={onChange} onDelete = {() => onDelete(semester.id)}/>
+                        ))}
+                    </div>
 
-            <div>{error}</div>
-            <button onClick={handleSubmit}>Calculate CGPA</button>
-            {cgpa !== null && <Result display = "CGPA" result = {cgpa} />}
+                    <div className="cgpa-error" role="alert">{error}</div>
+                    <div className="cgpa-actions">
+                        <button type="button" className="cgpa-submit-btn" onClick={handleSubmit}>Calculate CGPA</button>
+                    </div>
+                    {cgpa !== null && <Result display = "CGPA" result = {cgpa} />}
+                </div>
+            </main>
         </>
     );
 }
