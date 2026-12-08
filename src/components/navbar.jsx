@@ -1,19 +1,19 @@
 import { FaUserCircle } from 'react-icons/fa';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate} from 'react-router-dom';
 
 function Navbar({name}) {
     const navigate = useNavigate()
 
     function handleSgpaClick () {
-        navigate("/sgpa-calculator");
+        navigate("/sgpa-calculator", { state: { name } });
     }
 
     function handleCgpaClick () {
-        navigate("/cgpa-calculator");
+        navigate("/cgpa-calculator", { state: { name } });
     }
 
     function handleHome () {
-        navigate("/home");
+        navigate("/home", { state: { name } });
     }
 
     return (

@@ -52,7 +52,7 @@ function Login() {
                     <label htmlFor = "branch">Branch</label>
                     <input id="branch" type = "text" value = {branch} onChange = {handleBranch} placeholder = "Enter Your Branch" required/>
                     <p className='error'>{error}</p>
-                    <button type="submit">login</button>
+                    <button type="submit">Login</button>
                 </form>
                 <p>Made exclusively for IGDTUW students · Following IGDTUW's grading system</p>
             </div>

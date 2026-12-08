@@ -1,7 +1,7 @@
 function Result({display, result}) {
     return (
         <div>
-            {display} : {result}
+            {display} : {result.toFixed(2)}
         </div>
     );
 }

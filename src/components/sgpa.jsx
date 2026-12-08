@@ -3,36 +3,42 @@ import SGPAinput from './sgpainput';
 import Result from './result';
 import Navbar from './navbar'
 import { IoMdAdd } from "react-icons/io";
-import { useLocation } from 'react-router-dom';
+import { useLocation} from 'react-router-dom';
 
 function SGPA() {
     const [subjects, setSubjects] = useState([{id : "1", subject : "", marks : "", credits : ""}]);
     const [sgpa, setSgpa] = useState(null);
-
+    const [error, setError] = useState("");
     const location = useLocation();
 
     const name = location.state ? location.state.name : "Guest";
 
     function gradeCalc (mark) {
-        if (mark >= 92.5 && mark <= 100) {
+        if (mark === "") return "";
+        const marks = Number(mark);
+        if (marks > 100 || marks < 0) {
+            return "INVALID";
+        }
+
+        if (marks >= 92.5 && marks <= 100) {
             return 10;
         }
-        else if (mark >= 84.5) {
+        else if (marks >= 84.5) {
             return 9;
         }
-        else if (mark >= 76.5) {
+        else if (marks >= 76.5) {
             return 8;
         }
-        else if (mark >= 68.5) {
+        else if (marks >= 68.5) {
             return 7;
         }
-        else if (mark >= 60.5) {
+        else if (marks >= 60.5) {
             return 6;
         }
-        else if (mark >= 52.5) {
+        else if (marks >= 52.5) {
             return 5;
         }
-        else if (mark >= 44.5) {
+        else if (marks >= 44.5) {
             return 4;
         }
         else {
@@ -64,14 +70,34 @@ function SGPA() {
     }
 
     function handleSubmit() {
+        if (subjects.length === 0) {
+            alert("Please add at least one subject!");
+            return;
+        }
+
         let totalPoints = 0;
         let totalCredits = 0;
 
-        subjects.forEach(subject => {
-            totalCredits += subject.credits;
-            totalPoints += gradeCalc(subject.marks) * subject.credits;
-        });
+        for (const subject of subjects) {
+            const credits = Number(subject.credits);
+            const marks = Number(subject.marks);
 
+            if (
+                subject.subject.trim() === "" ||
+                subject.marks === "" ||
+                subject.credits === "" ||
+                marks < 0 || marks > 100 ||
+                credits <= 0
+            ) {
+                setError("Please enter valid details for all subjects!");
+                setSgpa(null);
+                return;
+            }
+            
+            totalCredits += credits;
+            totalPoints += gradeCalc(marks) * credits;
+        };
+        setError("");
         setSgpa(totalPoints/totalCredits);
 
     }
@@ -81,7 +107,7 @@ function SGPA() {
             <Navbar name={name} />
             <div>
                 <div>Your SGPA</div>
-                <div onClick={addSubject}><IoMdAdd size={22} /> Add Subject</div>
+                <button onClick={addSubject}><IoMdAdd size={22} /> Add Subject</button>
             </div>
             <div>
                 <div>Subject</div>
@@ -89,9 +115,14 @@ function SGPA() {
                 <div>Credits</div>
                 <div>Grade Point</div>
             </div>
-            <SGPAinput onChange={onChange} onDelete={() => onDelete(id)} grade={gradeCalc(marks)}/>
+
+            {subjects.map ((subject) => (
+                <SGPAinput key={subject.id} row={subject} onChange={onChange} onDelete={() => onDelete(subject.id)} grade={gradeCalc(subject.marks)}/>
+            ))}
+
+            <div>{error}</div>
             <button onClick={handleSubmit}>Calculate SGPA</button>
-            {!sgpa && <Result display = "SGPA" result = {sgpa} />}
+            {sgpa !== null && <Result display = "SGPA" result = {sgpa} />}
         </>
     );
 }

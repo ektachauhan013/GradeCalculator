@@ -8,10 +8,10 @@ function Home() {
     const name = location.state ? location.state.name : "Guest";
 
     function handleSGPA() {
-        navigate("/sgpa-calculator");
+        navigate("/sgpa-calculator", { state: { name } });
     }
     function handleCGPA() {
-        navigate("/cgpa-calculator");
+        navigate("/cgpa-calculator", { state: { name } });
     }
 
     return (
